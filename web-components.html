@@ -8,47 +8,207 @@
     <title>Web Components</title>
 
     <link rel="stylesheet" href="ember.css">
+
     <script type="module" src="elements/fw-card.js"></script>
+    <script type="module" src="elements/fw-toggle.js"></script>
+    <script type="module" src="elements/fw-card-lit.js"></script>
+
+    <style>
+        /* Custom styling through exposed Shadow DOM parts */
+
+        fw-card.part-styled::part(container) {
+            border: 2px solid var(--color-accent);
+        }
+
+        fw-card.part-styled::part(footer) {
+            background: var(--color-accent-soft);
+            color: var(--color-fg);
+            font-weight: 700;
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- Standard Card -->
+    <h1>Web Components: Cards</h1>
 
-<fw-card>
+    <!-- Standard Card -->
+
+    <fw-card>
+
+        <h3 slot="header">
+            Cordless drill
+        </h3>
+
+        <p>
+            Borrow it for up to 7 days.
+        </p>
+
+        <span slot="footer">
+            Available now
+        </span>
+
+    </fw-card>
+
+    <!-- Elevated Card -->
+
+    <fw-card variant="elevated">
+
+        <h3 slot="header">
+            Electric screwdriver
+        </h3>
+
+        <p>
+            Borrow it for up to 3 days.
+        </p>
+
+        <span slot="footer">
+            Featured equipment
+        </span>
+
+    </fw-card>
+
+<h2>Lit Card Components</h2>
+
+<!-- Standard Lit Card -->
+
+<fw-card-lit>
 
     <h3 slot="header">
-        Cordless drill
+        Lit Cordless Drill
     </h3>
 
     <p>
-        Borrow it for up to 7 days.
+        This card is rendered using Lit.
     </p>
 
     <span slot="footer">
-        Available now
+        Standard Lit Card
     </span>
 
-</fw-card>
+</fw-card-lit>
 
+<!-- Elevated Lit Card -->
 
-<!-- Elevated Card -->
-
-<fw-card variant="elevated">
+<fw-card-lit variant="elevated">
 
     <h3 slot="header">
-        Electric screwdriver
+        Lit Electric Screwdriver
     </h3>
 
     <p>
-        Borrow it for up to 3 days.
+        This card uses the elevated variant.
     </p>
 
     <span slot="footer">
-        Featured equipment
+        Elevated Lit Card
     </span>
 
-</fw-card>
+</fw-card-lit>
+
+    <!-- Custom Themed Card -->
+
+    <h2>Custom Themed Card</h2>
+
+    <fw-card
+        style="
+            --fw-card-bg: light-dark(
+                oklch(96% 0.035 315),
+                oklch(23% 0.045 315)
+            );
+
+            --fw-card-border: light-dark(
+                oklch(75% 0.10 315),
+                oklch(48% 0.10 315)
+            );
+
+            --fw-card-radius: 2rem;
+            --fw-card-padding: 2rem;
+        "
+    >
+
+        <h3 slot="header">
+            Mystical Equipment
+        </h3>
+
+        <p>
+            This card uses custom background colors,
+            a different border, larger corners, and
+            increased internal spacing.
+        </p>
+
+        <span slot="footer">
+            Custom theme applied
+        </span>
+
+    </fw-card>
+
+
+    <!-- Part Styled Card -->
+
+    <h2>Part Styled Card</h2>
+
+    <fw-card class="part-styled">
+
+        <h3 slot="header">
+            Customized Parts
+        </h3>
+
+        <p>
+            This card uses the CSS ::part() selector
+            to customize its internal container and footer.
+        </p>
+
+        <span slot="footer">
+            Styled using ::part()
+        </span>
+
+    </fw-card>
+
+
+    <!-- Toggle Component -->
+
+    <h1>Web Components: Toggle</h1>
+
+    <section>
+
+        <h2>Toggle Examples</h2>
+
+        <p>
+            <fw-toggle>Email me updates</fw-toggle>
+        </p>
+
+        <p>
+            <fw-toggle checked>Dark mode</fw-toggle>
+        </p>
+
+        <p>
+            <fw-toggle disabled>Not available</fw-toggle>
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Event Log</h2>
+
+        <p id="log">Waiting for interaction...</p>
+
+    </section>
+    
+
+    <script>
+
+        document.addEventListener('fw-change', (event) => {
+
+            document.querySelector('#log').textContent =
+                `${event.target.textContent.trim()}: ${
+                    event.detail.checked ? 'on' : 'off'
+                }`;
+
+        });
+
+    </script>
 
 </body>
 </html>

@@ -1653,6 +1653,17 @@
     text-transform: uppercase;
   }
 
+/* Hide custom elements until their definitions load */
+ember-badge:not(:defined) {
+  visibility: hidden;
+}
+
+/* Hide custom elements until their definitions load */
+ember-badge:not(:defined),
+ember-disclosure:not(:defined) {
+  visibility: hidden;
+}
+
   /* Dark theme: the realm beneath the celestial surface */
   [data-theme="infinitus-dark"] {
     color-scheme: dark;

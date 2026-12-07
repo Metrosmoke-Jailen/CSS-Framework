@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Demonstration of Infinitus CSS Web Components."
+  >
+
+  <title>Infinitus | Web Components</title>
+
+  <!-- Infinitus CSS Framework -->
+  <link rel="stylesheet" href="ember.css">
+
+  <!-- Web Components -->
+  <script type="module" src="elements/ember-badge.js"></script>
+  <script type="module" src="elements/ember-disclosure.js"></script>
+
+  <style>
+    /* ---------------------------------
+       PAGE LAYOUT
+       --------------------------------- */
+
+    body {
+      max-width: 1000px;
+      margin-inline: auto;
+      padding: var(--space-xl);
+    }
+
+    main {
+      display: grid;
+      gap: var(--space-2xl);
+    }
+
+    section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .page-header {
+      padding-block: var(--space-xl);
+      border-bottom: var(--border-width) solid var(--color-border);
+    }
+
+    .page-header p {
+      max-width: 65ch;
+      color: var(--color-fg-muted);
+    }
+
+    .eyebrow {
+      color: var(--infinitus-verdant-deep);
+      font-size: var(--font-size-sm);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .component-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .component-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .badge-showcase {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .demo-note {
+      color: var(--color-fg-muted);
+      font-size: var(--font-size-sm);
+    }
+
+    /* ---------------------------------
+       CODE EXAMPLES
+       --------------------------------- */
+
+    pre {
+      max-width: 100%;
+      overflow-x: auto;
+      padding: var(--space-md);
+
+      color: var(--color-fg);
+      background: var(--color-bg);
+
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-md);
+    }
+
+    code {
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-sm);
+    }
+
+    /* ---------------------------------
+       EVENT LOG
+       --------------------------------- */
+
+    .event-log {
+      min-height: 5rem;
+      padding: var(--space-md);
+
+      color: var(--color-fg);
+      background: var(--color-bg);
+
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-md);
+    }
+
+    .event-log p {
+      margin-block: var(--space-xs);
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-sm);
+    }
+
+    /* ---------------------------------
+       FOOTER
+       --------------------------------- */
+
+    footer {
+      padding-block: var(--space-lg);
+      color: var(--color-fg-muted);
+      border-top: var(--border-width) solid var(--color-border);
+      font-size: var(--font-size-sm);
+    }
+
+    /* ---------------------------------
+       RESPONSIVE DESIGN
+       --------------------------------- */
+
+    @media (max-width: 600px) {
+      body {
+        padding: var(--space-md);
+      }
+
+      .component-section {
+        padding: var(--space-md);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="page-header">
+    <p class="eyebrow">Infinitus CSS v0.3</p>
+
+    <h1>Web Components</h1>
+
+    <p>
+      Explore the reusable Web Components built for the
+      Infinitus CSS framework. Each component uses the
+      framework's design tokens and supports the
+      Infinitus Celestial Theme.
+    </p>
+  </header>
+
+  <main>
+
+    <!-- =================================
+         COMPONENT 1: EMBER BADGE
+         ================================= -->
+
+    <section aria-labelledby="badge-heading">
+
+      <div>
+        <p class="eyebrow">Component 01</p>
+        <h2 id="badge-heading">Ember Badge</h2>
+
+        <p>
+          A lightweight status and classification indicator
+          with multiple visual variants.
+        </p>
+      </div>
+
+      <div class="component-section">
+
+        <div class="component-group">
+          <h3>Badge Variants</h3>
+
+          <p class="demo-note">
+            Each variant uses semantic Infinitus color tokens.
+          </p>
+
+          <div class="badge-showcase">
+            <ember-badge>Default</ember-badge>
+
+            <ember-badge variant="accent">
+              Accent
+            </ember-badge>
+
+            <ember-badge variant="success">
+              Success
+            </ember-badge>
+
+            <ember-badge variant="info">
+              Information
+            </ember-badge>
+
+            <ember-badge variant="warning">
+              Warning
+            </ember-badge>
+
+            <ember-badge variant="danger">
+              Danger
+            </ember-badge>
+          </div>
+        </div>
+
+        <div class="component-group">
+          <h3>Small Badge</h3>
+
+          <div class="badge-showcase">
+            <ember-badge size="small">
+              Small Default
+            </ember-badge>
+
+            <ember-badge size="small" variant="success">
+              Small Success
+            </ember-badge>
+
+            <ember-badge size="small" variant="danger">
+              Small Danger
+            </ember-badge>
+          </div>
+        </div>
+
+        <div class="component-group">
+          <h3>Custom Content</h3>
+
+          <div class="badge-showcase">
+            <ember-badge variant="accent">
+              Infinitus Framework
+            </ember-badge>
+
+            <ember-badge variant="success">
+              System Online
+            </ember-badge>
+
+            <ember-badge variant="info">
+              Version 0.3
+            </ember-badge>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="component-group">
+        <h3>Usage Example</h3>
+
+        <pre><code>&lt;ember-badge&gt;
+  Default
+&lt;/ember-badge&gt;
+
+&lt;ember-badge variant="success"&gt;
+  Online
+&lt;/ember-badge&gt;
+
+&lt;ember-badge variant="danger"&gt;
+  Offline
+&lt;/ember-badge&gt;
+
+&lt;ember-badge size="small" variant="accent"&gt;
+  Small Badge
+&lt;/ember-badge&gt;</code></pre>
+      </div>
+
+      <div class="component-group">
+        <h3>Attributes</h3>
+
+        <ul>
+          <li>
+            <code>variant</code>:
+            default, accent, success, info, warning, danger.
+          </li>
+
+          <li>
+            <code>size</code>:
+            default or small.
+          </li>
+        </ul>
+
+        <p class="demo-note">
+          The component uses a default slot for its displayed content.
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         COMPONENT 2: EMBER DISCLOSURE
+         ================================= -->
+
+    <section aria-labelledby="disclosure-heading">
+
+      <div>
+        <p class="eyebrow">Component 02</p>
+        <h2 id="disclosure-heading">Ember Disclosure</h2>
+
+        <p>
+          An interactive expandable panel that reveals
+          additional content when activated.
+        </p>
+      </div>
+
+      <div class="component-section">
+
+        <div class="component-group">
+          <h3>Default State</h3>
+
+          <ember-disclosure>
+            <span slot="summary">
+              What is Infinitus CSS?
+            </span>
+
+            <p>
+              Infinitus CSS is a lightweight CSS framework
+              built around reusable components, design tokens,
+              semantic styling, and the Celestial Theme.
+            </p>
+          </ember-disclosure>
+        </div>
+
+        <div class="component-group">
+          <h3>Initially Expanded</h3>
+
+          <ember-disclosure open>
+            <span slot="summary">
+              Framework Design Philosophy
+            </span>
+
+            <p>
+              Infinitus emphasizes harmony, equilibrium,
+              consistency, accessibility, and reusable
+              interface elements.
+            </p>
+
+            <ember-badge variant="success">
+              Expanded
+            </ember-badge>
+          </ember-disclosure>
+        </div>
+
+        <div class="component-group">
+          <h3>Disabled State</h3>
+
+          <ember-disclosure disabled>
+            <span slot="summary">
+              Disabled Disclosure
+            </span>
+
+            <p>
+              This content cannot be revealed through
+              user interaction while the component is disabled.
+            </p>
+          </ember-disclosure>
+        </div>
+
+        <div class="component-group">
+          <h3>Disabled and Expanded</h3>
+
+          <ember-disclosure disabled open>
+            <span slot="summary">
+              Disabled but Initially Expanded
+            </span>
+
+            <p>
+              The content is visible because the open attribute
+              is present, but the user cannot toggle this panel.
+            </p>
+          </ember-disclosure>
+        </div>
+
+      </div>
+
+      <div class="component-group">
+        <h3>Usage Example</h3>
+
+        <pre><code>&lt;ember-disclosure&gt;
+
+  &lt;span slot="summary"&gt;
+    Framework Information
+  &lt;/span&gt;
+
+  &lt;p&gt;
+    This is the expandable content.
+  &lt;/p&gt;
+
+&lt;/ember-disclosure&gt;
+
+&lt;ember-disclosure open&gt;
+  &lt;span slot="summary"&gt;
+    Initially Expanded
+  &lt;/span&gt;
+
+  &lt;p&gt;
+    This panel starts open.
+  &lt;/p&gt;
+&lt;/ember-disclosure&gt;
+
+&lt;ember-disclosure disabled&gt;
+  &lt;span slot="summary"&gt;
+    Disabled Panel
+  &lt;/span&gt;
+
+  &lt;p&gt;
+    This panel cannot be toggled.
+  &lt;/p&gt;
+&lt;/ember-disclosure&gt;</code></pre>
+      </div>
+
+      <div class="component-group">
+        <h3>Attributes and Slots</h3>
+
+        <ul>
+          <li>
+            <code>open</code>:
+            Expands the disclosure when present.
+          </li>
+
+          <li>
+            <code>disabled</code>:
+            Prevents user interaction.
+          </li>
+
+          <li>
+            <code>slot="summary"</code>:
+            Defines the clickable heading.
+          </li>
+
+          <li>
+            Default slot:
+            Holds the expandable content.
+          </li>
+        </ul>
+      </div>
+
+      <div class="component-group">
+        <h3>Keyboard Support</h3>
+
+        <ul>
+          <li><strong>Tab:</strong> Focuses the disclosure button.</li>
+          <li><strong>Enter:</strong> Toggles the panel.</li>
+          <li><strong>Space:</strong> Toggles the panel.</li>
+          <li><strong>Escape:</strong> Closes an expanded panel.</li>
+        </ul>
+      </div>
+
+      <div class="component-group">
+        <h3>Custom Event</h3>
+
+        <p>
+          The disclosure dispatches a
+          <code>disclosure-change</code> event whenever
+          its open state changes.
+        </p>
+
+        <pre><code>document.addEventListener(
+  "disclosure-change",
+  (event) => {
+    console.log(event.detail.open);
+  }
+);</code></pre>
+
+        <h3>Live Event Log</h3>
+
+        <div
+          class="event-log"
+          id="event-log"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <p>Waiting for disclosure interaction...</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      Infinitus CSS v0.3 · Infinitus Celestial Theme
+    </p>
+
+    <p>
+      Harmony • Equilibrium • Living Light
+    </p>
+  </footer>
+
+  <!-- Event Demonstration -->
+  <script>
+    const eventLog = document.getElementById("event-log");
+
+    document.addEventListener("disclosure-change", (event) => {
+      const message = event.detail.open
+        ? "Disclosure expanded"
+        : "Disclosure collapsed";
+
+      const entry = document.createElement("p");
+
+      entry.textContent = `${message} (${new Date().toLocaleTimeString()})`;
+
+      eventLog.replaceChildren(entry);
+    });
+  </script>
+
+</body>
+</html>
