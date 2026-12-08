@@ -1659,9 +1659,11 @@ ember-badge:not(:defined) {
 }
 
 /* Hide custom elements until their definitions load */
-ember-badge:not(:defined),
-ember-disclosure:not(:defined) {
-  visibility: hidden;
+@layer components {
+  infinitus-sigil:not(:defined),
+  infinitus-registry:not(:defined) {
+    visibility: hidden;
+  }
 }
 
   /* Dark theme: the realm beneath the celestial surface */

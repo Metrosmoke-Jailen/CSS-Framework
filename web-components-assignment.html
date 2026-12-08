@@ -1,154 +1,571 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <meta
     name="description"
-    content="Demonstration of Infinitus CSS Web Components."
+    content="Explore existence classifications and preserved records in the Living Archive of the Infinitus Realm."
   >
 
-  <title>Infinitus | Web Components</title>
+  <meta name="theme-color" content="#f7f7f0">
 
-  <!-- Infinitus CSS Framework -->
+  <title>The Living Archive | Infinitus Realm</title>
+
+  <!-- Ember CSS Framework -->
   <link rel="stylesheet" href="ember.css">
 
-  <!-- Web Components -->
-  <script type="module" src="elements/ember-badge.js"></script>
-  <script type="module" src="elements/ember-disclosure.js"></script>
+  <!-- Custom Web Components -->
+  <script type="module" src="elements/infinitus-sigil.js"></script>
+  <script type="module" src="elements/infinitus-registry.js"></script>
 
   <style>
-    /* ---------------------------------
-       PAGE LAYOUT
-       --------------------------------- */
+    /* =========================================
+       THEME TOKENS
+       ========================================= */
+
+    :root,
+    :root[data-theme="light"] {
+      color-scheme: light;
+
+      --color-bg: oklch(98% 0.012 95);
+      --color-surface: oklch(100% 0.004 95);
+      --color-fg: oklch(24% 0.025 255);
+      --color-fg-muted: oklch(48% 0.025 255);
+      --color-border: oklch(86% 0.025 255);
+
+      --color-accent: oklch(48% 0.12 150);
+      --color-on-accent: oklch(99% 0.01 95);
+      --color-focus: oklch(62% 0.16 245);
+
+      --color-warning: oklch(65% 0.14 75);
+      --color-danger: oklch(55% 0.19 25);
+      --color-success: oklch(52% 0.14 150);
+      --color-info: oklch(55% 0.12 245);
+
+      --accent-500: oklch(69% 0.14 86);
+      --accent-600: oklch(60% 0.14 86);
+
+      --infinitus-verdant: oklch(58% 0.14 155);
+      --infinitus-verdant-deep: oklch(43% 0.13 155);
+
+      --infinitus-celestial: oklch(58% 0.12 235);
+      --infinitus-celestial-deep: oklch(45% 0.12 235);
+
+      --shadow-sm: 0 3px 12px oklch(20% 0.025 255 / 0.08);
+      --shadow-md: 0 12px 30px oklch(20% 0.025 255 / 0.12);
+
+      --shadow-celestial:
+        0 0 0 1px oklch(60% 0.14 86 / 0.18),
+        0 12px 36px oklch(60% 0.14 86 / 0.12);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+
+      --color-bg: oklch(17% 0.025 255);
+      --color-surface: oklch(22% 0.03 255);
+      --color-fg: oklch(95% 0.012 90);
+      --color-fg-muted: oklch(72% 0.025 245);
+      --color-border: oklch(34% 0.035 255);
+
+      --color-accent: oklch(78% 0.13 86);
+      --color-on-accent: oklch(20% 0.035 70);
+      --color-focus: oklch(78% 0.12 235);
+
+      --color-warning: oklch(78% 0.13 82);
+      --color-danger: oklch(75% 0.15 25);
+      --color-success: oklch(73% 0.12 150);
+      --color-info: oklch(78% 0.10 245);
+
+      --accent-500: oklch(78% 0.13 86);
+      --accent-600: oklch(83% 0.12 88);
+
+      --infinitus-verdant: oklch(72% 0.13 155);
+      --infinitus-verdant-deep: oklch(78% 0.12 155);
+
+      --infinitus-celestial: oklch(74% 0.10 235);
+      --infinitus-celestial-deep: oklch(78% 0.10 235);
+
+      --shadow-sm: 0 3px 12px oklch(0% 0 0 / 0.22);
+      --shadow-md: 0 12px 30px oklch(0% 0 0 / 0.30);
+
+      --shadow-celestial:
+        0 0 0 1px oklch(78% 0.13 85 / 0.20),
+        0 12px 36px oklch(78% 0.13 85 / 0.10);
+    }
+
+    /* =========================================
+       BASE
+       ========================================= */
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--space-xl, 2rem);
+      background: var(--color-bg);
+    }
 
     body {
-      max-width: 1000px;
+      min-width: 320px;
+      margin: 0;
+      color: var(--color-fg);
+      background: var(--color-bg);
+      font-family: var(--font-family, var(--font-sans, system-ui));
+      line-height: 1.65;
+      transition:
+        background-color var(--duration-normal, 240ms) var(--ease-standard, ease),
+        color var(--duration-normal, 240ms) var(--ease-standard, ease);
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 2.5rem));
       margin-inline: auto;
-      padding: var(--space-xl);
-    }
-
-    main {
-      display: grid;
-      gap: var(--space-2xl);
-    }
-
-    section {
-      display: grid;
-      gap: var(--space-lg);
-    }
-
-    .page-header {
-      padding-block: var(--space-xl);
-      border-bottom: var(--border-width) solid var(--color-border);
-    }
-
-    .page-header p {
-      max-width: 65ch;
-      color: var(--color-fg-muted);
     }
 
     .eyebrow {
+      display: inline-block;
       color: var(--infinitus-verdant-deep);
-      font-size: var(--font-size-sm);
+      font-size: var(--font-size-sm, 0.8rem);
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
     }
 
-    .component-section {
-      display: grid;
-      gap: var(--space-lg);
-      padding: var(--space-lg);
+    /* =========================================
+       NAVIGATION
+       ========================================= */
 
+    .topbar {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .navigation {
+      display: flex;
+      min-height: 4.75rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg, 1.3rem);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm, 0.375rem);
+      color: var(--color-fg);
+      font-size: var(--font-size-lg, 1.25rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+
+    .brand-symbol {
+      display: grid;
+      width: var(--space-2xl, 3rem);
+      height: var(--space-2xl, 3rem);
+      place-items: center;
+      color: var(--color-accent);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius-md, 0.875rem);
+      box-shadow: var(--shadow-celestial);
+      font-size: var(--font-size-xl, 1.563rem);
+    }
+
+    .navigation-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg, 1.3rem);
+    }
+
+    .navigation-links a {
+      color: var(--color-fg-muted);
+      font-size: var(--font-size-sm, 0.8rem);
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .navigation-links a:hover {
+      color: var(--color-accent);
+    }
+
+    .theme-button,
+    .clear-button {
+      padding: var(--space-sm, 0.375rem) var(--space-md, 0.875rem);
+      color: var(--color-fg);
       background: var(--color-surface);
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full, 999px);
+      cursor: pointer;
+      transition:
+        border-color 160ms ease,
+        background-color 160ms ease,
+        color 160ms ease;
     }
 
-    .component-group {
-      display: grid;
-      gap: var(--space-sm);
+    .theme-button:hover,
+    .clear-button:hover {
+      border-color: var(--color-accent);
     }
 
-    .badge-showcase {
+    /* =========================================
+       HERO
+       ========================================= */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding-block: var(--space-3xl, 4.5rem);
+      border-bottom: 1px solid var(--color-border);
+      background:
+        radial-gradient(
+          ellipse at 85% 15%,
+          color-mix(in oklch, var(--infinitus-verdant) 15%, transparent),
+          transparent 40%
+        ),
+        radial-gradient(
+          ellipse at 10% 80%,
+          color-mix(in oklch, var(--accent-500) 12%, transparent),
+          transparent 40%
+        ),
+        var(--color-bg);
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .hero h1 {
+      margin-block: var(--space-md, 0.875rem);
+      font-size: clamp(2.5rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.06em;
+    }
+
+    .hero h1 span {
+      color: var(--color-accent);
+    }
+
+    .hero-description {
+      max-width: 650px;
+      color: var(--color-fg-muted);
+      font-size: var(--font-size-lg, 1.25rem);
+      line-height: 1.8;
+    }
+
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      gap: var(--space-md, 0.875rem);
+      margin-top: var(--space-xl, 2rem);
+    }
+
+    .hero-link {
+      display: inline-flex;
       align-items: center;
-      gap: var(--space-sm);
+      justify-content: center;
+      padding: var(--space-md, 0.875rem) var(--space-lg, 1.3rem);
+      color: var(--color-on-accent);
+      background: var(--color-accent);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius-md, 0.875rem);
+      font-weight: 700;
+      text-decoration: none;
+      transition:
+        transform 160ms ease,
+        box-shadow 160ms ease;
     }
 
-    .demo-note {
+    .hero-link:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-celestial);
+    }
+
+    .hero-link.secondary {
+      color: var(--color-fg);
+      background: transparent;
+      border-color: var(--color-border);
+    }
+
+    /* =========================================
+       STATISTICS
+       ========================================= */
+
+    .statistics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md, 0.875rem);
+      padding-block: var(--space-xl, 2rem);
+    }
+
+    .stat-card {
+      padding: var(--space-lg, 1.3rem);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg, 1.25rem);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-value {
+      display: block;
+      color: var(--color-accent);
+      font-size: var(--font-size-2xl, 1.953rem);
+      font-weight: 800;
+    }
+
+    .stat-label {
       color: var(--color-fg-muted);
-      font-size: var(--font-size-sm);
+      font-size: var(--font-size-sm, 0.8rem);
     }
 
-    /* ---------------------------------
-       CODE EXAMPLES
-       --------------------------------- */
+    /* =========================================
+       SHARED SECTIONS
+       ========================================= */
 
-    pre {
-      max-width: 100%;
-      overflow-x: auto;
-      padding: var(--space-md);
-
-      color: var(--color-fg);
-      background: var(--color-bg);
-
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-md);
+    .section {
+      padding-block: var(--space-3xl, 4.5rem);
+      border-top: 1px solid var(--color-border);
     }
 
-    code {
-      font-family: var(--font-family-mono);
-      font-size: var(--font-size-sm);
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: var(--space-xl, 2rem);
     }
 
-    /* ---------------------------------
-       EVENT LOG
-       --------------------------------- */
-
-    .event-log {
-      min-height: 5rem;
-      padding: var(--space-md);
-
-      color: var(--color-fg);
-      background: var(--color-bg);
-
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-md);
+    .section-heading h2 {
+      margin-block: var(--space-sm, 0.375rem);
+      font-size: var(--font-size-3xl, 2.441rem);
+      line-height: 1.2;
     }
 
-    .event-log p {
-      margin-block: var(--space-xs);
-      font-family: var(--font-family-mono);
-      font-size: var(--font-size-sm);
+    .section-heading p {
+      color: var(--color-fg-muted);
     }
 
-    /* ---------------------------------
+    /* =========================================
+       EXISTENCE SIGILS
+       ========================================= */
+
+    .sigil-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg, 1.3rem);
+    }
+
+    /* =========================================
+       WORLD SOUL REGISTRY
+       ========================================= */
+
+    .registry-list {
+      display: grid;
+      gap: var(--space-md, 0.875rem);
+    }
+
+    .registry-note {
+      margin-top: var(--space-lg, 1.3rem);
+      padding: var(--space-md, 0.875rem);
+      color: var(--color-fg-muted);
+      background: var(--color-surface);
+      border-left: 4px solid var(--color-accent);
+      border-radius: var(--radius-sm, 0.5rem);
+      font-size: var(--font-size-sm, 0.8rem);
+    }
+
+    /* =========================================
+       EVENT MONITOR
+       ========================================= */
+
+    .monitor {
+      overflow: hidden;
+      margin-top: var(--space-xl, 2rem);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg, 1.25rem);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .monitor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md, 0.875rem);
+      padding: var(--space-md, 0.875rem) var(--space-lg, 1.3rem);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .monitor-title {
+      font-family: var(--font-family-mono, var(--font-mono, monospace));
+      font-size: var(--font-size-sm, 0.8rem);
+      font-weight: 700;
+    }
+
+    .clear-button {
+      border-radius: var(--radius-md, 0.875rem);
+    }
+
+    .monitor-log {
+      min-height: 8rem;
+      max-height: 16rem;
+      overflow-y: auto;
+      padding: var(--space-md, 0.875rem) var(--space-lg, 1.3rem);
+      font-family: var(--font-family-mono, var(--font-mono, monospace));
+      font-size: var(--font-size-sm, 0.8rem);
+    }
+
+    .log-entry {
+      padding-block: var(--space-sm, 0.375rem);
+      color: var(--infinitus-verdant-deep);
+      border-bottom: 1px solid var(--color-border);
+      overflow-wrap: anywhere;
+    }
+
+    .log-time,
+    .empty-log {
+      color: var(--color-fg-muted);
+    }
+
+    /* =========================================
        FOOTER
-       --------------------------------- */
+       ========================================= */
 
-    footer {
-      padding-block: var(--space-lg);
+    .footer {
+      padding-block: var(--space-2xl, 3rem);
       color: var(--color-fg-muted);
-      border-top: var(--border-width) solid var(--color-border);
-      font-size: var(--font-size-sm);
+      border-top: 1px solid var(--color-border);
+      text-align: center;
     }
 
-    /* ---------------------------------
-       RESPONSIVE DESIGN
-       --------------------------------- */
+    .footer p {
+      margin-block: var(--space-xs, 0.25rem);
+    }
 
-    @media (max-width: 600px) {
-      body {
-        padding: var(--space-md);
+    .footer strong {
+      color: var(--color-accent);
+    }
+
+    /* =========================================
+       DARK THEME FINISHING DETAILS
+       ========================================= */
+
+    :root[data-theme="dark"] body {
+      background:
+        radial-gradient(
+          ellipse at 15% 0%,
+          oklch(43% 0.09 155 / 0.18),
+          transparent 34rem
+        ),
+        radial-gradient(
+          ellipse at 90% 8%,
+          oklch(48% 0.09 85 / 0.13),
+          transparent 30rem
+        ),
+        var(--color-bg);
+    }
+
+    :root[data-theme="dark"] .hero {
+      background:
+        radial-gradient(
+          ellipse at 85% 15%,
+          oklch(43% 0.09 155 / 0.20),
+          transparent 40%
+        ),
+        radial-gradient(
+          ellipse at 10% 80%,
+          oklch(48% 0.09 85 / 0.16),
+          transparent 40%
+        ),
+        var(--color-bg);
+    }
+
+    :root[data-theme="dark"] .stat-card,
+    :root[data-theme="dark"] .monitor {
+      background: linear-gradient(
+        145deg,
+        oklch(23% 0.035 255),
+        oklch(19% 0.035 255)
+      );
+      border-color: oklch(62% 0.09 85 / 0.28);
+    }
+
+    :root[data-theme="dark"] .registry-note {
+      background: var(--color-surface);
+    }
+
+    /* =========================================
+       RESPONSIVE DESIGN
+       ========================================= */
+
+    @media (max-width: 760px) {
+      .navigation-links {
+        display: none;
       }
 
-      .component-section {
-        padding: var(--space-md);
+      .hero {
+        padding-block: var(--space-2xl, 3rem);
+      }
+
+      .statistics,
+      .sigil-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        width: calc(100% - 2rem);
+      }
+
+      .brand {
+        font-size: var(--font-size-md, 1rem);
+      }
+
+      .theme-button {
+        padding-inline: var(--space-sm, 0.375rem);
+        font-size: var(--font-size-sm, 0.8rem);
+      }
+
+      .monitor-header {
+        align-items: flex-start;
+      }
+    }
+
+    /* =========================================
+       REDUCED MOTION
+       ========================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
       }
     }
   </style>
@@ -156,368 +573,423 @@
 
 <body>
 
-  <header class="page-header">
-    <p class="eyebrow">Infinitus CSS v0.3</p>
+  <!-- =========================================
+       NAVIGATION
+       ========================================= -->
 
-    <h1>Web Components</h1>
+  <header class="topbar">
+    <div class="container navigation">
 
-    <p>
-      Explore the reusable Web Components built for the
-      Infinitus CSS framework. Each component uses the
-      framework's design tokens and supports the
-      Infinitus Celestial Theme.
-    </p>
+      <a class="brand" href="#top" aria-label="Infinitus Archive home">
+        <span class="brand-symbol" aria-hidden="true">✧</span>
+        <span>INFINITUS</span>
+      </a>
+
+      <nav class="navigation-links" aria-label="Main navigation">
+        <a href="#classifications">Classifications</a>
+        <a href="#registry">Registry</a>
+      </nav>
+
+      <button
+        class="theme-button"
+        id="theme-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Switch to dark theme"
+      >
+        ☾ Dark Mode
+      </button>
+
+    </div>
   </header>
 
-  <main>
+  <main id="top">
 
-    <!-- =================================
-         COMPONENT 1: EMBER BADGE
-         ================================= -->
+    <!-- =========================================
+         HERO
+         ========================================= -->
 
-    <section aria-labelledby="badge-heading">
+    <section class="hero">
+      <div class="container hero-content">
 
-      <div>
-        <p class="eyebrow">Component 01</p>
-        <h2 id="badge-heading">Ember Badge</h2>
+        <span class="eyebrow">
+          World Soul Network · Archive Node 001
+        </span>
 
-        <p>
-          A lightweight status and classification indicator
-          with multiple visual variants.
+        <h1>
+          The <span>Living Archive.</span>
+        </h1>
+
+        <p class="hero-description">
+          An ever-expanding record of existence, potential, and the unknown.
+          Examine the classifications of the Infinitus Realm and access
+          records preserved by the World Soul.
         </p>
-      </div>
 
-      <div class="component-section">
+        <div class="hero-actions">
+          <a class="hero-link" href="#classifications">
+            Explore Existence ↓
+          </a>
 
-        <div class="component-group">
-          <h3>Badge Variants</h3>
-
-          <p class="demo-note">
-            Each variant uses semantic Infinitus color tokens.
-          </p>
-
-          <div class="badge-showcase">
-            <ember-badge>Default</ember-badge>
-
-            <ember-badge variant="accent">
-              Accent
-            </ember-badge>
-
-            <ember-badge variant="success">
-              Success
-            </ember-badge>
-
-            <ember-badge variant="info">
-              Information
-            </ember-badge>
-
-            <ember-badge variant="warning">
-              Warning
-            </ember-badge>
-
-            <ember-badge variant="danger">
-              Danger
-            </ember-badge>
-          </div>
-        </div>
-
-        <div class="component-group">
-          <h3>Small Badge</h3>
-
-          <div class="badge-showcase">
-            <ember-badge size="small">
-              Small Default
-            </ember-badge>
-
-            <ember-badge size="small" variant="success">
-              Small Success
-            </ember-badge>
-
-            <ember-badge size="small" variant="danger">
-              Small Danger
-            </ember-badge>
-          </div>
-        </div>
-
-        <div class="component-group">
-          <h3>Custom Content</h3>
-
-          <div class="badge-showcase">
-            <ember-badge variant="accent">
-              Infinitus Framework
-            </ember-badge>
-
-            <ember-badge variant="success">
-              System Online
-            </ember-badge>
-
-            <ember-badge variant="info">
-              Version 0.3
-            </ember-badge>
-          </div>
+          <a class="hero-link secondary" href="#registry">
+            Access Registry
+          </a>
         </div>
 
       </div>
+    </section>
 
-      <div class="component-group">
-        <h3>Usage Example</h3>
+    <!-- =========================================
+         ARCHIVE STATISTICS
+         ========================================= -->
 
-        <pre><code>&lt;ember-badge&gt;
-  Default
-&lt;/ember-badge&gt;
+    <section class="container statistics" aria-label="Archive statistics">
 
-&lt;ember-badge variant="success"&gt;
-  Online
-&lt;/ember-badge&gt;
+      <article class="stat-card">
+        <strong class="stat-value">18 → 0</strong>
+        <span class="stat-label">
+          Existence Classification Range
+        </span>
+      </article>
 
-&lt;ember-badge variant="danger"&gt;
-  Offline
-&lt;/ember-badge&gt;
+      <article class="stat-card">
+        <strong class="stat-value">02</strong>
+        <span class="stat-label">
+          Custom Archive Systems
+        </span>
+      </article>
 
-&lt;ember-badge size="small" variant="accent"&gt;
-  Small Badge
-&lt;/ember-badge&gt;</code></pre>
-      </div>
-
-      <div class="component-group">
-        <h3>Attributes</h3>
-
-        <ul>
-          <li>
-            <code>variant</code>:
-            default, accent, success, info, warning, danger.
-          </li>
-
-          <li>
-            <code>size</code>:
-            default or small.
-          </li>
-        </ul>
-
-        <p class="demo-note">
-          The component uses a default slot for its displayed content.
-        </p>
-      </div>
+      <article class="stat-card">
+        <strong class="stat-value">∞</strong>
+        <span class="stat-label">
+          Potential Records and Discoveries
+        </span>
+      </article>
 
     </section>
 
+    <!-- =========================================
+         COMPONENT ONE: EXISTENCE SIGIL
+         ========================================= -->
 
-    <!-- =================================
-         COMPONENT 2: EMBER DISCLOSURE
-         ================================= -->
+    <section class="section" id="classifications">
 
-    <section aria-labelledby="disclosure-heading">
+      <div class="container">
 
-      <div>
-        <p class="eyebrow">Component 02</p>
-        <h2 id="disclosure-heading">Ember Disclosure</h2>
+        <div class="section-heading">
+          <span class="eyebrow">
+            System 01 · Identification
+          </span>
 
-        <p>
-          An interactive expandable panel that reveals
-          additional content when activated.
-        </p>
+          <h2>Existence Classification</h2>
+
+          <p>
+            Every recorded existence carries a classification.
+            The Existence Sigil presents its identity, tier,
+            and defining information.
+          </p>
+        </div>
+
+        <div class="sigil-grid">
+
+          <ember-sigil
+            variant="infinitus"
+            name="The World Soul"
+            tier="Tier 0 · INFINITUS"
+          >
+            <span slot="symbol" aria-hidden="true">✧</span>
+            The foundational existence responsible for the
+            architecture of the Infinitus Realm.
+          </ember-sigil>
+
+          <ember-sigil
+            variant="mortal"
+            name="Unknown Wanderer"
+            tier="Tier 18 · MORTAL"
+          >
+            <span slot="symbol" aria-hidden="true">◇</span>
+            An ordinary mortal existence whose greater
+            potential remains unrecorded.
+          </ember-sigil>
+
+          <ember-sigil
+            variant="ascending"
+            name="The Ascendant"
+            tier="Tier 7 · ASCENDING"
+          >
+            <span slot="symbol" aria-hidden="true">✦</span>
+            An existence that has surpassed its original
+            classification and continues to evolve.
+          </ember-sigil>
+
+          <ember-sigil
+            variant="anomaly"
+            name="Ataxia Morvath Vexilion"
+            tier="ATX-001 · OMEGA-APOCALYPTIC"
+          >
+            <span slot="symbol" aria-hidden="true">⟁</span>
+            An irregularity associated with the red orb.
+            Its nature challenges conventional principles
+            of equilibrium.
+          </ember-sigil>
+
+          <ember-sigil
+            variant="restricted"
+            name="Sealed Record"
+            tier="CLASSIFIED"
+          >
+            <span slot="symbol" aria-hidden="true">⌑</span>
+            The Archive has withheld the contents of this record.
+          </ember-sigil>
+
+          <ember-sigil
+            variant="equilibris"
+            name="Equilibris"
+            tier="BALANCE RECORD"
+          >
+            <span slot="symbol" aria-hidden="true">☯</span>
+            A record associated with the balance and
+            continuity of existence.
+          </ember-sigil>
+
+        </div>
       </div>
+    </section>
 
-      <div class="component-section">
+    <!-- =========================================
+         COMPONENT TWO: WORLD SOUL REGISTRY
+         ========================================= -->
 
-        <div class="component-group">
-          <h3>Default State</h3>
+    <section class="section" id="registry">
 
-          <ember-disclosure>
-            <span slot="summary">
-              What is Infinitus CSS?
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">
+            System 02 · Examination
+          </span>
+
+          <h2>World Soul Registry</h2>
+
+          <p>
+            Open a record to examine its stored information.
+            The Registry maintains its own state and reports
+            changes to the Archive interface.
+          </p>
+        </div>
+
+        <div class="registry-list">
+
+          <!-- CLOSED RECORD -->
+
+          <ember-registry>
+            <span slot="title">The World Soul</span>
+            <span slot="classification">Tier 0 · INFINITUS</span>
+
+            The World Soul is the foundational existence of
+            the Infinitus Realm. It governs the conditions
+            through which accepted existences may truly exist.
+          </ember-registry>
+
+          <!-- INITIALLY OPEN RECORD -->
+
+          <ember-registry open>
+            <span slot="title">Ataxia Morvath Vexilion</span>
+            <span slot="classification">
+              ATX-001 · OMEGA-APOCALYPTIC
             </span>
 
-            <p>
-              Infinitus CSS is a lightweight CSS framework
-              built around reusable components, design tokens,
-              semantic styling, and the Celestial Theme.
-            </p>
-          </ember-disclosure>
-        </div>
+            Ataxia is an irregularity whose existence
+            challenges the principles of equilibrium.
+            This record begins in its expanded state.
+          </ember-registry>
 
-        <div class="component-group">
-          <h3>Initially Expanded</h3>
+          <!-- RESTRICTED RECORD -->
 
-          <ember-disclosure open>
-            <span slot="summary">
-              Framework Design Philosophy
+          <ember-registry restricted>
+            <span slot="title">The Unwritten Existence</span>
+            <span slot="classification">
+              CLASSIFIED · ACCESS RESTRICTED
             </span>
 
-            <p>
-              Infinitus emphasizes harmony, equilibrium,
-              consistency, accessibility, and reusable
-              interface elements.
-            </p>
+            This record is marked as restricted for
+            demonstration purposes. The restricted attribute
+            changes its visual classification. It is not a
+            security system.
+          </ember-registry>
 
-            <ember-badge variant="success">
-              Expanded
-            </ember-badge>
-          </ember-disclosure>
+          <!-- DISABLED RECORD -->
+
+          <ember-registry disabled>
+            <span slot="title">Unavailable Archive Record</span>
+            <span slot="classification">ACCESS DISABLED</span>
+
+            This record cannot be opened because the disabled
+            attribute prevents interaction.
+          </ember-registry>
+
         </div>
 
-        <div class="component-group">
-          <h3>Disabled State</h3>
+        <aside class="registry-note">
+          <strong>Keyboard Access:</strong>
+          Use Tab to focus a Registry trigger. Press Enter or
+          Space to open or close a record. Press Escape to
+          close an expanded record.
+        </aside>
 
-          <ember-disclosure disabled>
-            <span slot="summary">
-              Disabled Disclosure
+        <!-- EVENT MONITOR -->
+
+        <section class="monitor" aria-label="Registry event monitor">
+
+          <div class="monitor-header">
+            <span class="monitor-title">
+              WORLD SOUL EVENT MONITOR
             </span>
 
-            <p>
-              This content cannot be revealed through
-              user interaction while the component is disabled.
+            <button
+              class="clear-button"
+              id="clear-log"
+              type="button"
+            >
+              Clear Log
+            </button>
+          </div>
+
+          <div
+            class="monitor-log"
+            id="event-log"
+            aria-live="polite"
+            aria-relevant="additions text"
+          >
+            <p class="empty-log">
+              Awaiting registry interaction. Open or close a
+              record to generate an event.
             </p>
-          </ember-disclosure>
-        </div>
+          </div>
 
-        <div class="component-group">
-          <h3>Disabled and Expanded</h3>
-
-          <ember-disclosure disabled open>
-            <span slot="summary">
-              Disabled but Initially Expanded
-            </span>
-
-            <p>
-              The content is visible because the open attribute
-              is present, but the user cannot toggle this panel.
-            </p>
-          </ember-disclosure>
-        </div>
+        </section>
 
       </div>
-
-      <div class="component-group">
-        <h3>Usage Example</h3>
-
-        <pre><code>&lt;ember-disclosure&gt;
-
-  &lt;span slot="summary"&gt;
-    Framework Information
-  &lt;/span&gt;
-
-  &lt;p&gt;
-    This is the expandable content.
-  &lt;/p&gt;
-
-&lt;/ember-disclosure&gt;
-
-&lt;ember-disclosure open&gt;
-  &lt;span slot="summary"&gt;
-    Initially Expanded
-  &lt;/span&gt;
-
-  &lt;p&gt;
-    This panel starts open.
-  &lt;/p&gt;
-&lt;/ember-disclosure&gt;
-
-&lt;ember-disclosure disabled&gt;
-  &lt;span slot="summary"&gt;
-    Disabled Panel
-  &lt;/span&gt;
-
-  &lt;p&gt;
-    This panel cannot be toggled.
-  &lt;/p&gt;
-&lt;/ember-disclosure&gt;</code></pre>
-      </div>
-
-      <div class="component-group">
-        <h3>Attributes and Slots</h3>
-
-        <ul>
-          <li>
-            <code>open</code>:
-            Expands the disclosure when present.
-          </li>
-
-          <li>
-            <code>disabled</code>:
-            Prevents user interaction.
-          </li>
-
-          <li>
-            <code>slot="summary"</code>:
-            Defines the clickable heading.
-          </li>
-
-          <li>
-            Default slot:
-            Holds the expandable content.
-          </li>
-        </ul>
-      </div>
-
-      <div class="component-group">
-        <h3>Keyboard Support</h3>
-
-        <ul>
-          <li><strong>Tab:</strong> Focuses the disclosure button.</li>
-          <li><strong>Enter:</strong> Toggles the panel.</li>
-          <li><strong>Space:</strong> Toggles the panel.</li>
-          <li><strong>Escape:</strong> Closes an expanded panel.</li>
-        </ul>
-      </div>
-
-      <div class="component-group">
-        <h3>Custom Event</h3>
-
-        <p>
-          The disclosure dispatches a
-          <code>disclosure-change</code> event whenever
-          its open state changes.
-        </p>
-
-        <pre><code>document.addEventListener(
-  "disclosure-change",
-  (event) => {
-    console.log(event.detail.open);
-  }
-);</code></pre>
-
-        <h3>Live Event Log</h3>
-
-        <div
-          class="event-log"
-          id="event-log"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          <p>Waiting for disclosure interaction...</p>
-        </div>
-      </div>
-
     </section>
 
   </main>
 
-  <footer>
-    <p>
-      Infinitus CSS v0.3 · Infinitus Celestial Theme
-    </p>
+  <!-- =========================================
+       FOOTER
+       ========================================= -->
 
-    <p>
-      Harmony • Equilibrium • Living Light
-    </p>
+  <footer class="footer">
+    <div class="container">
+      <p>
+        <strong>INFINITUS REALM</strong> · THE LIVING ARCHIVE
+      </p>
+
+      <p>Only Those Accepted May Truly Exist.</p>
+    </div>
   </footer>
 
-  <!-- Event Demonstration -->
+  <!-- =========================================
+       PAGE INTERACTIONS
+       ========================================= -->
+
   <script>
+    const root = document.documentElement;
+
+    const themeButton = document.getElementById("theme-toggle");
     const eventLog = document.getElementById("event-log");
+    const clearButton = document.getElementById("clear-log");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
 
-    document.addEventListener("disclosure-change", (event) => {
-      const message = event.detail.open
-        ? "Disclosure expanded"
-        : "Disclosure collapsed";
+    /* =========================================
+       THEME SWITCHER
+       ========================================= */
 
-      const entry = document.createElement("p");
+    function setTheme(theme) {
+      const isDark = theme === "dark";
 
-      entry.textContent = `${message} (${new Date().toLocaleTimeString()})`;
+      root.setAttribute("data-theme", theme);
 
-      eventLog.replaceChildren(entry);
+      themeButton.textContent = isDark
+        ? "☀ Light Mode"
+        : "☾ Dark Mode";
+
+      themeButton.setAttribute(
+        "aria-pressed",
+        String(isDark)
+      );
+
+      themeButton.setAttribute(
+        "aria-label",
+        isDark
+          ? "Switch to light theme"
+          : "Switch to dark theme"
+      );
+
+      themeColor.setAttribute(
+        "content",
+        isDark ? "#171b27" : "#f7f7f0"
+      );
+    }
+
+    themeButton.addEventListener("click", () => {
+      const currentTheme = root.getAttribute("data-theme");
+
+      setTheme(currentTheme === "dark" ? "light" : "dark");
     });
+
+    /* =========================================
+       REGISTRY CUSTOM EVENT LISTENER
+       ========================================= */
+
+    document.addEventListener("registry-change", (event) => {
+      const { open, title } = event.detail ?? {};
+
+      const entry = document.createElement("div");
+      entry.className = "log-entry";
+
+      const time = document.createElement("span");
+      time.className = "log-time";
+      time.textContent =
+        `[${new Date().toLocaleTimeString()}] `;
+
+      const message = document.createElement("span");
+
+      message.textContent =
+        `${open ? "RECORD OPENED" : "RECORD CLOSED"}: ${
+          title ?? "Untitled record"
+        }`;
+
+      entry.append(time, message);
+
+      eventLog.querySelector(".empty-log")?.remove();
+
+      eventLog.prepend(entry);
+
+      while (eventLog.children.length > 8) {
+        eventLog.lastElementChild.remove();
+      }
+    });
+
+    /* =========================================
+       CLEAR EVENT MONITOR
+       ========================================= */
+
+    clearButton.addEventListener("click", () => {
+      const message = document.createElement("p");
+
+      message.className = "empty-log";
+
+      message.textContent =
+        "Event log cleared. Awaiting registry interaction.";
+
+      eventLog.replaceChildren(message);
+    });
+
+    /* =========================================
+       INITIALIZE THEME
+       ========================================= */
+
+    setTheme(root.getAttribute("data-theme") || "light");
   </script>
 
 </body>
